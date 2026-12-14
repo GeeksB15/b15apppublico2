@@ -676,7 +676,9 @@ Geeks.ERP.PromptB = function (sender, promptName, sql, structural, filtroPermane
 
                                             if (tipo == "numero") {
                                                 for (var j = 0; j < arrayPesquisa.length; j++) {
-                                                    if (!isNaN(arrayPesquisa[j].replace(",", "."))) filtroSql += " OR " + obj.value + " = '" + parseInt(arrayPesquisa[j].replace(",", ".")) + "' ";
+                                                    // REQ 140784: só compara campo numérico se o termo couber em int (CPF/CNPJ sem pontuação estourava a conversão)
+                                                    var numeroPesquisa = parseInt(arrayPesquisa[j].replace(",", "."));
+                                                    if (!isNaN(arrayPesquisa[j].replace(",", ".")) && Math.abs(numeroPesquisa) <= 2147483647) filtroSql += " OR " + obj.value + " = '" + numeroPesquisa + "' ";
                                                 }
                                             }
                                             else if (tipo == "moeda") {
@@ -743,7 +745,13 @@ Geeks.ERP.PromptB = function (sender, promptName, sql, structural, filtroPermane
                                                 if (arrayPesquisa.length > 0) filtroSql += " OR ( ";
                                                 for (var j = 0; j < arrayPesquisa.length; j++) {
                                                     if (j > 0) filtroSql += " AND "
-                                                    filtroSql += obj.value + " LIKE '%" + arrayPesquisa[j] + "%' ";
+                                                    // REQ 140784: termo com formato de documento (só dígitos e . - /) também é comparado sem pontuação
+                                                    var digitosPesquisa = arrayPesquisa[j].replace(/\D/g, "");
+                                                    if (/^[\d.\-\/]+$/.test(arrayPesquisa[j]) && digitosPesquisa != "")
+                                                        filtroSql += "(" + obj.value + " LIKE '%" + arrayPesquisa[j] + "%' OR REPLACE(REPLACE(REPLACE(" + obj.value + ",'.',''),'-',''),'/','') LIKE '%" + digitosPesquisa + "%') ";
+                                                    else
+                                                        // REQ 140784: apóstrofo no termo (ex.: D'ANHAIA) quebrava o SQL; escapa ' como ''
+                                                        filtroSql += obj.value + " LIKE '%" + arrayPesquisa[j].replace(/'/g, "''") + "%' ";
                                                 }
                                                 if (arrayPesquisa.length > 0) filtroSql += " ) ";
                                             }
@@ -1221,7 +1229,9 @@ Geeks.ERP.PromptM = function (sender, promptName, sql, structural, filtroPermane
 
                                             if (tipo == "numero") {
                                                 for (var j = 0; j < arrayPesquisa.length; j++) {
-                                                    if (!isNaN(arrayPesquisa[j].replace(",", "."))) filtroSql += " OR " + obj.value + " = '" + parseInt(arrayPesquisa[j].replace(",", ".")) + "' ";
+                                                    // REQ 140784: só compara campo numérico se o termo couber em int (CPF/CNPJ sem pontuação estourava a conversão)
+                                                    var numeroPesquisa = parseInt(arrayPesquisa[j].replace(",", "."));
+                                                    if (!isNaN(arrayPesquisa[j].replace(",", ".")) && Math.abs(numeroPesquisa) <= 2147483647) filtroSql += " OR " + obj.value + " = '" + numeroPesquisa + "' ";
                                                 }
                                             }
                                             else if (tipo == "moeda") {
@@ -1288,7 +1298,13 @@ Geeks.ERP.PromptM = function (sender, promptName, sql, structural, filtroPermane
                                                 if (arrayPesquisa.length > 0) filtroSql += " OR ( ";
                                                 for (var j = 0; j < arrayPesquisa.length; j++) {
                                                     if (j > 0) filtroSql += " AND "
-                                                    filtroSql += obj.value + " LIKE '%" + arrayPesquisa[j] + "%' ";
+                                                    // REQ 140784: termo com formato de documento (só dígitos e . - /) também é comparado sem pontuação
+                                                    var digitosPesquisa = arrayPesquisa[j].replace(/\D/g, "");
+                                                    if (/^[\d.\-\/]+$/.test(arrayPesquisa[j]) && digitosPesquisa != "")
+                                                        filtroSql += "(" + obj.value + " LIKE '%" + arrayPesquisa[j] + "%' OR REPLACE(REPLACE(REPLACE(" + obj.value + ",'.',''),'-',''),'/','') LIKE '%" + digitosPesquisa + "%') ";
+                                                    else
+                                                        // REQ 140784: apóstrofo no termo (ex.: D'ANHAIA) quebrava o SQL; escapa ' como ''
+                                                        filtroSql += obj.value + " LIKE '%" + arrayPesquisa[j].replace(/'/g, "''") + "%' ";
                                                 }
                                                 if (arrayPesquisa.length > 0) filtroSql += " ) ";
                                             }
