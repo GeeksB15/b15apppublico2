@@ -1024,10 +1024,13 @@
         contentBody.find('a[name=btn_videoaula]').css('display', 'none')
         contentBody.find("a[name=btn_videoaula]").off('click')
 
+        // req 201239: antes ia um token fixo (de 2021, vencido em 2022) que a API recusava, e o botão nunca aparecia.
+        // Agora vai o token da sessão; sem sessão, não consulta.
+        const tokenSessao = typeof Geeks15aToken === 'function' ? Geeks15aToken() : ''
         const myHeaders = new Headers({
           'Accept': 'application/json',
           'Content-type': 'application/json; charset=utf-8',
-          'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOiJEREIzNTJCOS1DNUMwLTQ1ODYtOTBGQy00NTlDNUMzN0VFQkQiLCJjcGYiOiIyMjUuOTExLjAwOC04OCIsImlhdCI6MTYyNzkwNTU1NywiZXhwIjoxNjU5NDQxNTU3fQ.bAr17s7XZp2YlZxZ31qazBgavdTTgWFTbK4Yo7eBy1Q',
+          'token': tokenSessao,
           'debug': undefined,
           'banco': $("#hfCodigoSistema").data("GeeksData").BancoDeDados
         })
@@ -1050,7 +1053,8 @@
           })
         }
 
-        fetch('https://api2.b15.com.br', cfg).then(response => {
+        const consultaTutorial = tokenSessao ? fetch('https://api2.b15.com.br', cfg) : Promise.resolve({ ok: false })
+        consultaTutorial.then(response => {
           if (!response.ok) {
             return
           }
