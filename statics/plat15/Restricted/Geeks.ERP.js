@@ -454,7 +454,7 @@ function GeeksSQL(sql, async, url, database, usrCod) {
             return;
         }
         sql = sql.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
-        url += "/Core/ExecuteSQL";
+        url += "/Core/ExecuteSQLFront";
         data = sql;
     } else {
 
@@ -473,7 +473,7 @@ function GeeksSQL(sql, async, url, database, usrCod) {
             sentence.push(sql[stmt]);
         }
 
-        url += "/Core/ExecuteAllSQL";
+        url += "/Core/ExecuteAllSQLFront";
         data = JSON.stringify(sentence);
     }
 
@@ -482,6 +482,7 @@ function GeeksSQL(sql, async, url, database, usrCod) {
         url: url,
         data: {
             database: database,
+            token: Geeks15aToken(),
             sentence: data,
             user: usrCod,
         },

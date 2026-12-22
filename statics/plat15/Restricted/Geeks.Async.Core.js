@@ -14,7 +14,7 @@
         console.log("Chamando Sentença: " + sqlSentence);
         sqlSentence = sqlSentence.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
 
-        url += "/ExecuteSQL";
+        url += "/ExecuteSQLFront";
         data = sqlSentence;
       } else {
 
@@ -28,7 +28,7 @@
           sentence.push(sqlSentence[sql]);
         }
 
-        url += "/ExecuteAllSQL";
+        url += "/ExecuteAllSQLFront";
         data = JSON.stringify(sentence);
       }
 
@@ -37,6 +37,7 @@
         url: url,
         data: {
           database: requestDatabase,
+          token: Geeks15aToken(),
           sentence: data,
           user: ($("#hfCodigoUsuario").length > 0 ? $("#hfCodigoUsuario").val() : 17),
           caller
@@ -124,7 +125,7 @@
       }
 
       sqlSentence = sqlSentence.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
-      url += "/ExecuteSQL";
+      url += "/ExecuteSQLFront";
       data = sqlSentence;
     } else {
 
@@ -142,7 +143,7 @@
         sqlSentence[sql] = sqlSentence[sql].replace(/'/g, "$--$").replace(/"/g, "-#-#-");
         sentence.push(sqlSentence[sql]);
       }
-      url += "/ExecuteAllSQL";
+      url += "/ExecuteAllSQLFront";
       data = JSON.stringify(sentence);
     }
 
@@ -151,6 +152,7 @@
       url: url,
       data: {
         database: requestDatabase,
+        token: Geeks15aToken(),
         sentence: data,
         user: ($("#hfCodigoUsuario").length > 0 ? $("#hfCodigoUsuario").val() : 17),
         caller: (this.ExecuteSQL.caller != undefined && this.ExecuteSQL.caller.name != undefined ? this.ExecuteSQL.caller.name : "Report")

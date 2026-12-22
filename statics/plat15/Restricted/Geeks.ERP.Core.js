@@ -15,7 +15,7 @@ Conexão e permissão
         console.log("Chamando Sentença: " + sqlSentence);
         sqlSentence = sqlSentence.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
 
-        url += "/ExecuteSQL";
+        url += "/ExecuteSQLFront";
         data = sqlSentence;
       } else {
 
@@ -29,7 +29,7 @@ Conexão e permissão
           sentence.push(sqlSentence[sql]);
         }
 
-        url += "/ExecuteAllSQL";
+        url += "/ExecuteAllSQLFront";
         data = JSON.stringify(sentence);
       }
 
@@ -38,6 +38,7 @@ Conexão e permissão
         url: url,
         data: {
           database: requestDatabase,
+          token: Geeks15aToken(),
           sentence: data,
           user: ($("#hfCodigoUsuario").length > 0 ? $("#hfCodigoUsuario").val() : 17),
           caller: (this.ExecuteSQL.caller != undefined && this.ExecuteSQL.caller.name != undefined ? this.ExecuteSQL.caller.name : "Report")
@@ -123,7 +124,7 @@ Conexão e permissão
           console.log("Chamando Sentença: " + sqlSentence);
           sqlSentence = sqlSentence.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
 
-          url += "/Core/ExecuteSQL";
+          url += "/Core/ExecuteSQLFront";
           data = sqlSentence;
         } else {
 
@@ -137,7 +138,7 @@ Conexão e permissão
             sentence.push(sqlSentence[sql]);
           }
 
-          url += "/Core/ExecuteAllSQL";
+          url += "/Core/ExecuteAllSQLFront";
           data = JSON.stringify(sentence);
         }
 
@@ -147,6 +148,7 @@ Conexão e permissão
           timeout,
           data: {
             database: requestDatabase,
+            token: Geeks15aToken(),
             sentence: data,
             user: ($("#hfCodigoUsuario").length > 0 ? $("#hfCodigoUsuario").val() : 17)
           },
@@ -234,7 +236,7 @@ Conexão e permissão
         }
 
         sqlSentence = sqlSentence.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
-        url += "/ExecuteSQL";
+        url += "/ExecuteSQLFront";
         data = sqlSentence;
       } else {
 
@@ -252,7 +254,7 @@ Conexão e permissão
           sqlSentence[sql] = sqlSentence[sql].replace(/'/g, "$--$").replace(/"/g, "-#-#-");
           sentence.push(sqlSentence[sql]);
         }
-        url += "/ExecuteAllSQL";
+        url += "/ExecuteAllSQLFront";
         data = JSON.stringify(sentence);
       }
 
@@ -261,6 +263,7 @@ Conexão e permissão
         url: url,
         data: {
           database: requestDatabase,
+          token: Geeks15aToken(),
           sentence: data,
           user: ($("#hfCodigoUsuario").length > 0 ? $("#hfCodigoUsuario").val() : 17),
           caller: (this.ExecuteSQL.caller != undefined && this.ExecuteSQL.caller.name != undefined ? this.ExecuteSQL.caller.name : "Report")
@@ -345,7 +348,7 @@ Conexão e permissão
         console.log("Chamando Sentença: " + sqlSentence);
         sqlSentence = sqlSentence.replace(/'/g, "$--$").replace(/"/g, "-#-#-");
 
-        url += "/ExecuteSQL";
+        url += "/ExecuteSQLFront";
         data = sqlSentence;
       } else {
 
@@ -359,7 +362,7 @@ Conexão e permissão
           sentence.push(sqlSentence[sql]);
         }
 
-        url += "/ExecuteAllSQL";
+        url += "/ExecuteAllSQLFront";
         data = JSON.stringify(sentence);
       }
 
@@ -368,6 +371,7 @@ Conexão e permissão
         url: url,
         data: {
           database: requestDatabase,
+          token: Geeks15aToken(),
           sentence: data,
           user: ($("#hfCodigoUsuario").length > 0 ? $("#hfCodigoUsuario").val() : 17),
           caller: (this.ExecuteSQL.caller != undefined && this.ExecuteSQL.caller.name != undefined ? this.ExecuteSQL.caller.name : "Report")
